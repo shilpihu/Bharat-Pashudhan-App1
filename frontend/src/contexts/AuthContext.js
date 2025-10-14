@@ -54,8 +54,8 @@ export const AuthProvider = ({ children }) => {
   const register = async (firstName, lastName, email, password) => {
     try {
       const response = await axios.post(`${BACKEND_URL}/api/v1/auth/register`, {
-        firstName,
-        lastName,
+        first_name: firstName,
+        last_name: lastName,
         email,
         password
       });
@@ -63,7 +63,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       return { 
         success: false, 
-        error: error.response?.data?.message || 'Registration failed' 
+        error: error.response?.data?.error || error.response?.data?.message || 'Registration failed' 
       };
     }
   };
