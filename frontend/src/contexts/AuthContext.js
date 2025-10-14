@@ -41,12 +41,19 @@ export const AuthProvider = ({ children }) => {
       const { token: newToken, user: userData } = response.data;
       localStorage.setItem('token', newToken);
       setToken(newToken);
-      setUser(userData);
+      // Transform snake_case to camelCase for consistency
+      const transformedUser = {
+        ...userData,
+        firstName: userData.first_name,
+        lastName: userData.last_name
+      };
+      setUser(transformedUser);
+      setLoading(false);
       return { success: true };
     } catch (error) {
       return { 
         success: false, 
-        error: error.response?.data?.message || 'Login failed' 
+        error: error.response?.data?.error || error.response?.data?.message || 'Login failed' 
       };
     }
   };
