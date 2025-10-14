@@ -12,7 +12,15 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     if (token) {
-      fetchProfile();
+      // Try to get user from localStorage first
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+        setLoading(false);
+      } else {
+        // If no stored user, try to fetch profile
+        fetchProfile();
+      }
     } else {
       setLoading(false);
     }
@@ -31,10 +39,14 @@ export const AuthProvider = ({ children }) => {
         lastName: userData.last_name
       };
       setUser(transformedUser);
+      localStorage.setItem('user', JSON.stringify(transformedUser));
     } catch (error) {
-      console.error('Failed to fetch profile:', error);
-      // Profile endpoint might not exist, just logout
-      logout();
+      console.error('Profile endpoint not available, using stored user data');
+      // Profile endpoint doesn't exist - just logout if no stored user
+      const storedUser = localStorage.getItem('user');
+      if (!storedUser) {
+        logout();
+      }
     } finally {
       setLoading(false);
     }
