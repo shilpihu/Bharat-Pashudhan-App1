@@ -68,6 +68,7 @@ export const AuthProvider = ({ children }) => {
         lastName: userData.last_name
       };
       setUser(transformedUser);
+      localStorage.setItem('user', JSON.stringify(transformedUser));
       setLoading(false);
       return { success: true };
     } catch (error) {
@@ -97,6 +98,7 @@ export const AuthProvider = ({ children }) => {
 
   const logout = () => {
     localStorage.removeItem('token');
+    localStorage.removeItem('user');
     setToken(null);
     setUser(null);
   };
