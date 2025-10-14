@@ -23,9 +23,17 @@ export const AuthProvider = ({ children }) => {
       const response = await axios.get(`${BACKEND_URL}/api/v1/auth/profile`, {
         headers: { Authorization: `Bearer ${token}` }
       });
-      setUser(response.data);
+      const userData = response.data;
+      // Transform snake_case to camelCase for consistency
+      const transformedUser = {
+        ...userData,
+        firstName: userData.first_name,
+        lastName: userData.last_name
+      };
+      setUser(transformedUser);
     } catch (error) {
       console.error('Failed to fetch profile:', error);
+      // Profile endpoint might not exist, just logout
       logout();
     } finally {
       setLoading(false);
