@@ -38,10 +38,41 @@ const History = () => {
     if (response.success) {
       setHistory(response.data);
     } else {
+      // Mock history data when backend is not ready
+      const mockHistory = [
+        {
+          id: '1',
+          breed: 'Gir Cow',
+          confidence: '94.5%',
+          description: 'Indigenous dairy breed from Gujarat',
+          imageUrl: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=400',
+          createdAt: new Date(Date.now() - 86400000).toISOString(),
+          timestamp: new Date(Date.now() - 86400000).toISOString()
+        },
+        {
+          id: '2',
+          breed: 'Murrah Buffalo',
+          confidence: '96.1%',
+          description: 'High milk-producing buffalo breed',
+          imageUrl: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=400',
+          createdAt: new Date(Date.now() - 172800000).toISOString(),
+          timestamp: new Date(Date.now() - 172800000).toISOString()
+        },
+        {
+          id: '3',
+          breed: 'Sahiwal Cow',
+          confidence: '92.3%',
+          description: 'Heat-tolerant dairy breed',
+          imageUrl: 'https://images.unsplash.com/photo-1504006833117-8886a355efbf?w=400',
+          createdAt: new Date(Date.now() - 259200000).toISOString(),
+          timestamp: new Date(Date.now() - 259200000).toISOString()
+        }
+      ];
+      
+      setHistory(mockHistory);
       toast({
-        title: 'Error',
-        description: response.error,
-        variant: 'destructive',
+        title: 'Demo Mode',
+        description: 'Showing sample history data. Backend API not available.',
       });
     }
     
